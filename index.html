@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Vision & Speech Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <div>
+                <h2>Vision & Speech</h2>
+                <small>Powered by AWS</small>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Application Dashboard
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">ARTIFICIAL INTELLIGENCE PLATFORM</p>
+            <h1>Welcome to Vision & Speech Assistant</h1>
+            <p>
+                Upload images, discover what's inside them,
+                and transform written text into natural speech.
+            </p>
+        </section>
+
+        <!-- IMAGE UPLOAD SECTION -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h2>Image Recognition</h2>
+                    <p>Upload an image for AI-powered analysis.</p>
+                </div>
+                <span class="service-tag">Amazon S3 + Rekognition</span>
+            </div>
+
+            <div class="upload-area" id="dropArea">
+                <div class="upload-icon">↑</div>
+                <h3>Upload your image</h3>
+                <p>Drag and drop your image here or browse files</p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <button class="primary-btn" id="browseBtn">
+                    Browse Images
+                </button>
+
+                <small>Supported: JPG, PNG, WEBP</small>
+            </div>
+
+            <div id="imagePreview" class="preview-container hidden">
+                <div class="preview-heading">
+                    <h3>Image Preview</h3>
+                    <button id="removeImage" class="text-btn">
+                        Remove Image
+                    </button>
+                </div>
+
+                <img id="previewImg" src="" alt="Selected image">
+
+                <button id="analyzeBtn" class="primary-btn">
+                    Analyze Image
+                </button>
+            </div>
+
+            <div id="recognitionResults" class="results hidden">
+                <h3>Recognition Results</h3>
+                <div id="labelsList"></div>
+            </div>
+        </section>
+
+        <!-- IMAGE GALLERY SECTION -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h2>Image Gallery</h2>
+                    <p>Your selected images will appear here.</p>
+                </div>
+                <span class="service-tag">Amazon S3 Storage</span>
+            </div>
+
+            <div id="gallery" class="gallery">
+                <p class="empty-message">
+                    No images selected yet.
+                </p>
+            </div>
+        </section>
+
+        <!-- TEXT TO SPEECH SECTION -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">03</span>
+                    <h2>Text to Speech</h2>
+                    <p>Convert written text into natural speech.</p>
+                </div>
+                <span class="service-tag">Amazon Polly</span>
+            </div>
+
+            <label for="speechText">Enter your text</label>
+
+            <textarea
+                id="speechText"
+                placeholder="Type something you want to convert into speech..."
+                rows="6"
+                maxlength="3000"
+            ></textarea>
+
+            <div class="speech-options">
+                <div>
+                    <label for="language">Language</label>
+                    <select id="language">
+                        <option value="en-US">English (US)</option>
+                        <option value="en-IN">English (India)</option>
+                        <option value="en-GB">English (UK)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="voice">Voice</label>
+                    <select id="voice">
+                        <option value="Joanna">Joanna</option>
+                        <option value="Matthew">Matthew</option>
+                        <option value="Aditi">Aditi</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generateSpeech" class="primary-btn">
+                Generate Speech
+            </button>
+
+            <div id="audioContainer" class="audio-container hidden">
+                <h3>Generated Audio</h3>
+                <audio id="audioPlayer" controls></audio>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Built with AWS S3, Lambda, Rekognition and Polly</p>
+        <small>Vision & Speech Assistant | Learning Project</small>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

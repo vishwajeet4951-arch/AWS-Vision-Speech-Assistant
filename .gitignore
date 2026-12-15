@@ -1,0 +1,21 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# AWS credentials
+.aws/
+credentials
+config
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
